@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Planner | Smarter Health. Personalized for You.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --accent: #10b981;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-btns {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-outline {
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 4rem 8%;
+            align-items: center;
+            gap: 4rem;
+            min-height: 80vh;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #0f172a, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        /* Dashboard Preview Mockup */
+        .dashboard-mockup {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            border: 8px solid #f1f5f9;
+        }
+
+        .mockup-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .health-score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 8px solid #e2e8f0;
+            border-top: 8px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-card i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 5rem 8%;
+            background: #fff;
+            text-align: center;
+        }
+
+        .section-title {
+            margin-bottom: 3rem;
+        }
+
+        .benefit-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            padding: 2.5rem;
+            border-radius: 20px;
+            background: var(--bg-light);
+            transition: 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            box-shadow: var(--card-shadow);
+        }
+
+        .benefit-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 5rem 8%;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .security-note {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* Results Section */
+        #results-section {
+            display: none;
+            padding: 5rem 8%;
+            background: var(--white);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .plan-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 2rem;
+            transition: 0.3s;
+        }
+
+        .plan-card:hover {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .tag-meal { background: #dcfce7; color: #166534; }
+        .tag-workout { background: #fee2e2; color: #991b1b; }
+        .tag-insight { background: #dbeafe; color: #1e40af; }
+
+        /* Chart Placeholder */
+        .chart-sim {
+            height: 100px;
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            margin-top: 1rem;
+        }
+
+        .bar {
+            flex: 1;
+            background: var(--primary);
+            border-radius: 4px 4px 0 0;
+            transition: height 1s ease-in-out;
+        }
+
+        /* Loading Animation */
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero, .benefit-cards, .form-grid, .results-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero { text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i>
+            AI Health Planner
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+        </ul>
+        <div class="nav-btns">
+            <a href="#" class="btn btn-outline">Login</a>
+            <a href="#form-section" class="btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Smarter Health.<br>Personalized for You.</h1>
+            <p>Our AI analyzes your activity, nutrition, and vitals in real-time to generate a living health ecosystem that evolves with you.</p>
+            <div class="nav-btns">
+                <a href="#form-section" class="btn btn-primary">Generate Your Plan Now</a>
+                <a href="#" class="btn btn-outline"><i class="fas fa-play-circle"></i> See How It Works</a>
+            </div>
+        </div>
+        <div class="dashboard-mockup">
+            <div class="mockup-header">
+                <h3>My Dashboard</h3>
+                <span style="color: var(--accent); font-weight: 700;">Live</span>
+            </div>
+            <div class="health-score-circle">
+                <span style="font-size: 1.8rem; font-weight: 700;">85</span>
+                <span style="font-size: 0.7rem; color: var(--text-light);">EXCELLENT</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-walking"></i>
+                    <div>
+                        <small>Steps</small><br><strong>8,432</strong>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-fire"></i>
+                    <div>
+                        <small>Calories</small><br><strong>1,892</strong>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-moon"></i>
+                    <div>
+                        <small>Sleep</small><br><strong>7h 30m</strong>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-heart"></i>
+                    <div>
+                        <small>BPM</small><br><strong>72</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="features">
+        <div class="section-title">
+            <h2>Three Core Pillars</h2>
+            <p>Your journey to wellness, simplified by technology.</p>
+        </div>
+        <div class="benefit-cards">
+            <div class="benefit-card">
+                <i class="fas fa-sync"></i>
+                <h3>Track</h3>
+                <p>Sync your wearables and log meals effortlessly. We track activity, nutrition, and vital signs 24/7.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-brain"></i>
+                <h3>Analyze</h3>
+                <p>Our advanced AI identifies patterns in your health data that humans might miss.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fas fa-bullseye"></i>
+                <h3>Personalize</h3>
+                <p>Get specific workout routines and meal plans tailored to your unique biology and goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="form-section">
+        <div class="form-container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2>Tell Us About You</h2>
+                <p>Your data is encrypted and used only to personalize your health plan.</p>
+            </div>
+            <form id="healthForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" placeholder="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Health Goal</label>
+                        <select required>
+                            <option value="">Select Goal</option>
+                            <option>Weight Loss</option>
+                            <option>Muscle Gain</option>
+                            <option>Endurance</option>
+                            <option>General Wellness</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" placeholder="70" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Activity Level</label>
+                        <select required>
+                            <option value="">Select Level</option>
+                            <option>Sedentary</option>
+                            <option>Lightly Active</option>
+                            <option>Very Active</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 2rem; padding: 1rem;">Generate My Plan</button>
+                <p class="security-note"><i class="fas fa-shield-alt"></i> HIPAA Compliant & 256-bit AES Encryption</p>
+            </form>
+
+            <div id="loader" class="loader">
+                <div class="spinner"></div>
+                <p>AI is analyzing your data and crafting your plan...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Preview Section -->
+    <section id="results-section">
+        <div class="section-title" style="text-align: center;">
+            <h2 id="userNameResult">Your Personalized Plan</h2>
+            <p>Based on your profile, we've optimized your next 24 hours.</p>
+        </div>
+        <div class="results-grid">
+            <!-- Meal Plan -->
+            <div class="plan-card">
+                <span class="tag tag-meal">MEAL PLAN</span>
+                <h3>Grilled Chicken Power Bowl</h3>
+                <ul style="margin: 1rem 0; list-style: none; font-size: 0.9rem;">
+                    <li><i class="fas fa-check" style="color: var(--accent);"></i> 520 Calories</li>
+                    <li><i class="fas fa-check" style="color: var(--accent);"></i> 42g Protein / 15g Fat</li>
+                    <li><i class="fas fa-check" style="color: var(--accent);"></i> High Fiber, Low Carb</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%; border: 1px solid #e2e8f0;">View Full Recipe</button>
+            </div>
+
+            <!-- Workout Plan -->
+            <div class="plan-card">
+                <span class="tag tag-workout">WORKOUT</span>
+                <h3>Full Body Strength</h3>
+                <ul style="margin: 1rem 0; list-style: none; font-size: 0.9rem;">
+                    <li><i class="fas fa-clock"></i> 45 Minutes</li>
+                    <li><i class="fas fa-bolt"></i> Medium Intensity</li>
+                    <li><i class="fas fa-fire"></i> Est. 350 kcal burn</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%; border: 1px solid #e2e8f0;">Start Workout</button>
+            </div>
+
+            <!-- Insights -->
+            <div class="plan-card">
+                <span class="tag tag-insight">AI INSIGHT</span>
+                <h3>Predictive Progress</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 1rem;">Maintaining this plan will improve your cardio health by 18% in 30 days.</p>
+                <div class="chart-sim">
+                    <div class="bar" style="height: 30%;"></div>
+                    <div class="bar" style="height: 45%;"></div>
+                    <div class="bar" style="height: 60%;"></div>
+                    <div class="bar" style="height: 55%;"></div>
+                    <div class="bar" style="height: 85%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 8%; background: var(--text-dark); color: var(--white); text-align: center;">
+        <div class="logo" style="justify-content: center; margin-bottom: 1rem; color: var(--white);">
+            <i class="fas fa-heartbeat"></i> AI Health Planner
+        </div>
+        <p style="opacity: 0.6; font-size: 0.9rem;">&copy; 2024 AI Health Planner Inc. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('healthForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            this.style.display = 'none';
+            const loader = document.getElementById('loader');
+            loader.style.display = 'block';
+
+            // Simulate AI Processing
+            setTimeout(() => {
+                loader.style.display = 'none';
+                const results = document.getElementById('results-section');
+                results.style.display = 'block';
+                
+                // Scroll to results
+                results.scrollIntoView({ behavior: 'smooth' });
+
+                // Animate bars
+                const bars = document.querySelectorAll('.bar');
+                bars.forEach(bar => {
+                    const height = bar.style.height;
+                    bar.style.height = '0';
+                    setTimeout(() => bar.style.height = height, 100);
+                });
+            }, 2500);
+        });
+
+        // Smooth Scroll for Nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
